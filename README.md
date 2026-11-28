@@ -34,10 +34,6 @@
       <td><a href="https://converso.taprobanastudios.com/" target="_blank" rel="noopener noreferrer"><b>Converso</b></a></td>
       <td>An AI-powered customer engagement platform that lets businesses add intelligent AI assistants to their websites and communication channels. It automates customer inquiries, gives instant responses, engages visitors and streamlines support through customizable AI agents built around each business. <a href="https://converso.taprobanastudios.com/" target="_blank" rel="noopener noreferrer">Website</a></td>
     </tr>
-    <tr>
-      <td><a href="https://github.com/TaprobanaStudios/OpenAI-Unity" target="_blank" rel="noopener noreferrer"><b>OpenAI-Unity</b></a></td>
-      <td>An OpenAI package for Unity so games can use the OpenAI API directly. <a href="https://medium.com/@achinthabandara1/openai-unity-509fb6173b87" target="_blank" rel="noopener noreferrer">Article</a></td>
-    </tr>
   </tbody>
 </table>
 
