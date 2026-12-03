@@ -474,9 +474,7 @@ export const projects: readonly Project[] = [
     demoVideoUrl: null,
     liveUrl: 'https://atomic-sandbox.taprobanastudios.com/',
     repoUrl: null,
-    links: [
-      { label: 'Play in your browser', url: 'https://atomic-sandbox.taprobanastudios.com/play/' },
-    ],
+    links: [{ label: 'Play in your browser', url: 'https://atomic-sandbox.taprobanastudios.com/play/' }],
     exhibitModel: null,
     featured: false,
   },
