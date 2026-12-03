@@ -31,8 +31,8 @@
       <td>A spending tracker that turns payments into entries by itself. <a href="https://myspend.taprobanastudios.com/" target="_blank" rel="noopener noreferrer">Website</a></td>
     </tr>
     <tr>
-      <td><a href="https://atomic-sandbox.taprobanastudios.workers.dev/" target="_blank" rel="noopener noreferrer"><b>Atomic Sandbox</b></a></td>
-      <td>A real-time chemistry and physics sandbox: liquids flow, gases rise, heat spreads and reactions release real energy. Guided lessons, scored challenges and a community, in your browser or on your desktop. <a href="https://atomic-sandbox.taprobanastudios.workers.dev/play/" target="_blank" rel="noopener noreferrer">Play</a></td>
+      <td><a href="https://atomic-sandbox.taprobanastudios.com/" target="_blank" rel="noopener noreferrer"><b>Atomic Sandbox</b></a></td>
+      <td>A real-time chemistry and physics sandbox: liquids flow, gases rise, heat spreads and reactions release real energy. Guided lessons, scored challenges and a community, in your browser or on your desktop. <a href="https://atomic-sandbox.taprobanastudios.com/play/" target="_blank" rel="noopener noreferrer">Play</a></td>
     </tr>
     <tr>
       <td><a href="https://converso.taprobanastudios.com/" target="_blank" rel="noopener noreferrer"><b>Converso</b></a></td>

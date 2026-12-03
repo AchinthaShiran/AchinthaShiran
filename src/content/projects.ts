@@ -472,10 +472,10 @@ export const projects: readonly Project[] = [
     technologies: ['rust', 'python-fastapi', 'mongodb'],
     media: [],
     demoVideoUrl: null,
-    liveUrl: 'https://atomic-sandbox.taprobanastudios.workers.dev/',
+    liveUrl: 'https://atomic-sandbox.taprobanastudios.com/',
     repoUrl: null,
     links: [
-      { label: 'Play in your browser', url: 'https://atomic-sandbox.taprobanastudios.workers.dev/play/' },
+      { label: 'Play in your browser', url: 'https://atomic-sandbox.taprobanastudios.com/play/' },
     ],
     exhibitModel: null,
     featured: false,
