@@ -67,7 +67,13 @@ import { castle, flag, peakSign, trophy } from './models/peak';
 import {
   approvalGate,
   arcadeCabinet,
+  atomCore,
+  circuitBench,
+  matterTank,
   projectGateway,
+  reactionFlask,
+  shareBeacon,
+  thermoTower,
   budgetGauge,
   coinStack,
   companionBot,
@@ -244,6 +250,13 @@ export const manifest = {
   npcTalker: proc(npcTalker, circle(1.4), 4.4),
   functionMachine: proc(functionMachine, rect(3.4, 2.0), 4.2),
   arcadeCabinet: proc(arcadeCabinet, rect(1.5, 1.2), 3.2),
+  // Atomic Sandbox Lab
+  atomCore: proc(atomCore, circle(2.6), 5.6),
+  matterTank: proc(matterTank, rect(3.6, 2.0), 3.4),
+  reactionFlask: proc(reactionFlask, circle(1.5), 4.2),
+  thermoTower: proc(thermoTower, rect(3.2, 1.4), 4.8),
+  circuitBench: proc(circuitBench, rect(4.0, 1.8), 2.2),
+  shareBeacon: proc(shareBeacon, circle(1.7), 4.6),
   // Project Park gateways to the personal project islands
   projectGateway: proc(projectGateway, rect(2.6, 0.9), 4.2),
 

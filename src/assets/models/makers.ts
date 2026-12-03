@@ -872,3 +872,169 @@ export function projectGateway(props: ModelProps): Object3D {
     islet.rotation.y = t * 0.8;
   });
 }
+
+/* ------------------------------------------------------------------ Atomic Sandbox Lab */
+
+const AQUA = '#36E0D0';
+const INDIGO = '#8B9DFF';
+const AMBER = '#FFB86B';
+
+/** Atomic Sandbox: a glowing nucleus with three tilted orbits and electrons circling them. */
+export function atomCore(): Object3D {
+  const nucleus = ico(0.6, glowMat(AQUA, 1.1, { unique: true }), { p: [0, 3.2, 0] }, 1);
+  const orbits = [0, 1, 2].map((i) =>
+    group([torus(1.9, 0.05, i === 1 ? INDIGO : AQUA, {}, Math.PI * 2, 4, 36)], {
+      p: [0, 3.2, 0],
+      r: [Math.PI / 2, 0, (i * Math.PI) / 3],
+    }),
+  );
+  const electrons = [AMBER, INDIGO, AQUA].map((c) => ico(0.2, glowMat(c, 1.2, { unique: true })));
+  const g = group([
+    cylinder(2.3, 2.7, 0.5, 14, palette.stone, { p: [0, 0.25, 0] }),
+    cylinder(1.5, 1.8, 0.4, 14, palette.metal, { p: [0, 0.7, 0] }),
+    cylinder(0.16, 0.22, 1.5, 6, palette.metalDark, { p: [0, 1.65, 0] }),
+    nucleus,
+    ...orbits,
+    ...electrons,
+  ]);
+  return animate(g, (t) => {
+    nucleus.rotation.y = t * 0.8;
+    nucleus.scale.setScalar(1 + Math.sin(t * 2) * 0.06);
+    orbits.forEach((o, i) => (o.rotation.y = t * (0.35 + i * 0.12)));
+    electrons.forEach((e, i) => {
+      const a = t * (1.1 + i * 0.35) + (i * Math.PI * 2) / 3;
+      const tilt = (i * Math.PI) / 3;
+      e.position.set(
+        Math.cos(a) * 1.9 * Math.cos(tilt),
+        3.2 + Math.sin(a) * 1.9 * Math.sin(tilt + 0.9),
+        Math.sin(a) * 1.9,
+      );
+    });
+  });
+}
+
+/** Living matter: a glass tank with water, oil and sand, and grains tumbling in. */
+export function matterTank(): Object3D {
+  const glass = mat(palette.glass, { opacity: 0.28, roughness: 0.1 });
+  const water = mat(palette.water, { opacity: 0.85 });
+  const oil = mat(AMBER, { opacity: 0.85 });
+  const grains = Array.from({ length: 6 }, (_, i) =>
+    box(0.13, 0.13, 0.13, i % 2 ? palette.sand : palette.sunshine, { p: [-1 + i * 0.4, 3, 0] }),
+  );
+  const g = group([
+    box(3.4, 0.3, 1.8, palette.metalDark, { p: [0, 0.15, 0] }),
+    box(3.0, 1.0, 1.4, water, { p: [0, 0.8, 0] }),
+    box(3.0, 0.6, 1.4, oil, { p: [0, 1.6, 0] }),
+    box(3.0, 2.8, 1.4, glass, { p: [0, 1.7, 0] }),
+    cone(0.9, 0.7, 5, palette.sand, { p: [-0.8, 0.6, 0] }),
+    ...grains,
+  ]);
+  return animate(g, (t) =>
+    grains.forEach((b, i) => {
+      const phase = (t * 0.7 + i / grains.length) % 1;
+      b.position.set(-1.1 + i * 0.44, 3.0 - phase * 2.3, Math.sin(i * 2.1) * 0.4);
+      b.rotation.set(phase * 5, phase * 4, 0);
+    }),
+  );
+}
+
+/** Real reactions: a flask of glowing liquid with bubbles rising and a little heat shimmer. */
+export function reactionFlask(): Object3D {
+  const bubbles = Array.from({ length: 5 }, (_, i) =>
+    ico(0.1 + (i % 2) * 0.04, glowMat(AQUA, 0.9, { unique: true }), { p: [0, 1.4, 0] }),
+  );
+  const g = group([
+    cylinder(1.5, 1.5, 0.25, 14, palette.metal, { p: [0, 0.12, 0] }),
+    cone(1.25, 2.0, 12, mat(palette.glass, { opacity: 0.35, roughness: 0.1 }), { p: [0, 1.35, 0] }),
+    cylinder(0.35, 0.35, 1.3, 10, mat(palette.glass, { opacity: 0.35, roughness: 0.1 }), { p: [0, 3.0, 0] }),
+    cone(1.0, 1.1, 12, mat(AQUA, { opacity: 0.8, emissive: AQUA, emissiveIntensity: 0.35 }), {
+      p: [0, 0.95, 0],
+    }),
+    torus(0.38, 0.06, palette.glass, { p: [0, 3.65, 0], r: [Math.PI / 2, 0, 0] }, Math.PI * 2, 4, 10),
+    ...bubbles,
+  ]);
+  return animate(g, (t) =>
+    bubbles.forEach((b, i) => {
+      const phase = (t * 0.45 + i * 0.21) % 1;
+      b.position.set(Math.sin(i * 3.1 + t) * 0.35, 1.0 + phase * 2.6, Math.cos(i * 2.3) * 0.25);
+      b.scale.setScalar(0.5 + phase * 0.7);
+    }),
+  );
+}
+
+/** Heat and pressure: a tall thermometer with a rising column, and a pressure dial beside it. */
+export function thermoTower(): Object3D {
+  const column = box(0.18, 1, 0.18, glowMat(AMBER, 0.9, { unique: true }), { p: [0, 1.2, 0] });
+  const needle = box(0.05, 0.5, 0.04, palette.ink, { p: [0, 0.22, 0.12] });
+  const dial = group(
+    [
+      cylinder(0.62, 0.62, 0.16, 16, palette.cream, { r: [Math.PI / 2, 0, 0] }),
+      torus(0.62, 0.06, palette.metalDark, {}, Math.PI * 2, 4, 16),
+      needle,
+    ],
+    { p: [1.35, 2.2, 0.1] },
+  );
+  const g = group([
+    cylinder(0.9, 1.1, 0.4, 10, palette.stone, { p: [0, 0.2, 0] }),
+    box(0.6, 4.2, 0.35, mat(palette.glass, { opacity: 0.45 }), { p: [0, 2.5, 0] }),
+    ico(0.55, glowMat(AMBER, 0.9, { unique: true }), { p: [0, 0.8, 0] }),
+    column,
+    ...[0, 1, 2, 3, 4].map((i) => box(0.36, 0.05, 0.05, palette.ink, { p: [0.45, 1.6 + i * 0.7, 0.2] })),
+    dial,
+  ]);
+  return animate(g, (t) => {
+    const level = 1.3 + (Math.sin(t * 0.6) * 0.5 + 0.5) * 2.4;
+    column.scale.y = level;
+    column.position.y = 0.8 + level / 2;
+    needle.rotation.z = -0.7 + (Math.sin(t * 0.6) * 0.5 + 0.5) * 1.8;
+  });
+}
+
+/** Circuits: a bench with a battery, wire and bulb that glows when the circuit is closed. */
+export function circuitBench(): Object3D {
+  const bulbGlow = glowMat(palette.glow, 0.2, { unique: true });
+  const bulb = ico(0.4, bulbGlow, { p: [1.2, 1.55, 0] }, 1);
+  const g = group([
+    box(3.8, 0.2, 1.6, palette.woodDark, { p: [0, 0.9, 0] }),
+    ...[-1.6, 1.6].map((x) => box(0.2, 0.9, 1.2, palette.wood, { p: [x, 0.45, 0] })),
+    cylinder(0.3, 0.3, 0.9, 8, palette.metal, { p: [-1.2, 1.45, 0], r: [0, 0, Math.PI / 2] }),
+    cylinder(0.12, 0.12, 0.2, 8, palette.metalDark, { p: [-0.6, 1.45, 0], r: [0, 0, Math.PI / 2] }),
+    box(2.4, 0.06, 0.06, AMBER, { p: [0, 1.15, 0.45] }),
+    box(0.06, 0.4, 0.06, AMBER, { p: [-1.2, 1.35, 0.45] }),
+    box(0.06, 0.4, 0.06, AMBER, { p: [1.2, 1.35, 0.45] }),
+    cylinder(0.18, 0.28, 0.3, 8, palette.metalDark, { p: [1.2, 1.15, 0] }),
+    bulb,
+  ]);
+  return animate(g, (t) => {
+    const on = Math.sin(t * 1.4) > -0.3;
+    bulb.scale.setScalar(on ? 1.05 + Math.sin(t * 9) * 0.03 : 0.9);
+    bulbGlow.emissiveIntensity = on ? 1.3 : 0.1;
+  });
+}
+
+/** Community: a beacon that broadcasts shared creations: pulsing signal rings and small orbiting worlds. */
+export function shareBeacon(): Object3D {
+  const rings = [0, 1, 2].map(() =>
+    torus(1, 0.04, glowMat(AQUA, 1, { unique: true }), { p: [0, 4.0, 0] }, Math.PI * 2, 4, 28),
+  );
+  const worlds = [AQUA, INDIGO, AMBER].map((c) => box(0.4, 0.4, 0.4, c));
+  const g = group([
+    cylinder(1.3, 1.6, 0.4, 10, palette.stone, { p: [0, 0.2, 0] }),
+    cylinder(0.14, 0.24, 3.4, 6, palette.metalDark, { p: [0, 2.0, 0] }),
+    ico(0.38, glowMat(INDIGO, 1.2, { unique: true }), { p: [0, 4.0, 0] }),
+    ...rings,
+    ...worlds,
+  ]);
+  return animate(g, (t) => {
+    rings.forEach((r, i) => {
+      const phase = (t * 0.5 + i / rings.length) % 1;
+      r.scale.setScalar(0.6 + phase * 1.8);
+      r.rotation.x = Math.PI / 2;
+    });
+    worlds.forEach((w, i) => {
+      const a = t * 0.8 + (i * Math.PI * 2) / 3;
+      w.position.set(Math.cos(a) * 2.3, 4.0 + Math.sin(t * 1.3 + i) * 0.4, Math.sin(a) * 2.3);
+      w.rotation.set(t, t * 0.7, 0);
+    });
+  });
+}

@@ -29,22 +29,23 @@ Node 20 or newer is required.
 
 ## The world
 
-| Zone             | Purpose                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| Home Island      | Welcome, About Me, interests, current role, growth timeline, mailbox                                      |
-| Career City      | One tower per organization, one floor and plaque per role, timeline monument                              |
-| Innovation Lab   | SAGE - Sysco Agentic Ecosystem, explained across six landmarks                                            |
-| Project Park     | Hub for every project: an exhibit per Sysco LABS project and a gateway to each personal island            |
-| TALA Workshop    | Personal project TALA - Trusted Assistant for Local Actions, driven by YAML tool packs (Makers' Row)      |
-| Skill Up Academy | Personal project Skill Up - an AI study planner (Makers' Row)                                             |
-| MySpend Market   | Personal project MySpend - an Android expense tracker (Makers' Row)                                       |
-| Unity Arcade     | Personal project OpenAI-Unity - a Unity package for the OpenAI API (Makers' Row)                          |
-| Skill Forest     | One crystal per skill, clustered and colour-coded by category                                             |
-| Achievement Peak | Trophies along a winding trail to the summit castle                                                       |
-| Horizon Island   | Contact: lighthouse, message in a bottle, phone booth, CV board, telescope                                |
-| University Grove | Education                                                                                                 |
-| Splat Arena      | Optional paintball play: shooting gallery, bot arena, target hunt, challenge badges (linked to Home only) |
-| Mentor Pavilion  | Mentoring and leadership activities                                                                       |
+| Zone               | Purpose                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| Home Island        | Welcome, About Me, interests, current role, growth timeline, mailbox                                      |
+| Career City        | One tower per organization, one floor and plaque per role, timeline monument                              |
+| Innovation Lab     | SAGE - Sysco Agentic Ecosystem, explained across six landmarks                                            |
+| Project Park       | Hub for every project: an exhibit per Sysco LABS project and a gateway to each personal island            |
+| TALA Workshop      | Personal project TALA - Trusted Assistant for Local Actions, driven by YAML tool packs (Makers' Row)      |
+| Skill Up Academy   | Personal project Skill Up - an AI study planner (Makers' Row)                                             |
+| MySpend Market     | Personal project MySpend - an Android expense tracker (Makers' Row)                                       |
+| Atomic Sandbox Lab | Personal project Atomic Sandbox - a chemistry and physics sandbox (Makers' Row)                           |
+| Unity Arcade       | Personal project OpenAI-Unity - a Unity package for the OpenAI API (Makers' Row)                          |
+| Skill Forest       | One crystal per skill, clustered and colour-coded by category                                             |
+| Achievement Peak   | Trophies along a winding trail to the summit castle                                                       |
+| Horizon Island     | Contact: lighthouse, message in a bottle, phone booth, CV board, telescope                                |
+| University Grove   | Education                                                                                                 |
+| Splat Arena        | Optional paintball play: shooting gallery, bot arena, target hunt, challenge badges (linked to Home only) |
+| Mentor Pavilion    | Mentoring and leadership activities                                                                       |
 
 **How the projects connect.** The Innovation Lab (SAGE) is bridged to Career City (Sysco LABS) and to Project Park,
 forming the Sysco LABS district in the west. Project Park is the hub for every project: its exhibits cover the Sysco

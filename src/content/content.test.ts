@@ -117,7 +117,13 @@ describe('project categories and topics (ADR-005)', () => {
   });
 
   it('adds the four personal projects without an organization or park exhibit', () => {
-    expect(personal.map((p) => p.id).sort()).toEqual(['myspend', 'openai-unity', 'skill-up', 'tala']);
+    expect(personal.map((p) => p.id).sort()).toEqual([
+      'atomic-sandbox',
+      'myspend',
+      'openai-unity',
+      'skill-up',
+      'tala',
+    ]);
     for (const p of personal) {
       expect(p.organizationId, p.id).toBeNull();
       expect(p.exhibitModel, p.id).toBeNull();
@@ -156,7 +162,7 @@ describe('project categories and topics (ADR-005)', () => {
   it('looks up topics and filters by category', () => {
     expect(getProjectTopic('tala', 'safety')?.title).toBe('Approval Gate');
     expect(getProjectTopic('tala', 'nope')).toBeUndefined();
-    expect(projectsByCategory('personal')).toHaveLength(4);
+    expect(projectsByCategory('personal')).toHaveLength(5);
     expect(projectsByCategory('corporate')).toHaveLength(3);
   });
 });

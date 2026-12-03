@@ -800,6 +800,93 @@ const myspend: ZoneDef = {
   projects: ['myspend'],
 };
 
+const atomic: ZoneDef = {
+  id: 'atomic',
+  name: 'Atomic Sandbox Lab',
+  section: 'Personal project · Atomic Sandbox',
+  description:
+    'Atomic Sandbox: a real-time chemistry and physics sandbox with real reactions, working circuits, lessons and a community.',
+  kind: 'island',
+  center: [112, 30],
+  elevation: 0.4,
+  radius: 16,
+  palette: { top: '#BFE3DE', rim: '#98CFC8', rock: '#8F9DB3', accent: '#36E0D0' },
+  glyph: '⚛',
+  navRings: [7.5],
+  decorMinRadius: 13.5,
+  decor: { treeRound: 2, blossomTree: 2, flower: 10, bush: 5 },
+  features: [{ kind: 'plaza', r: 5.5, color: '#DCEFEC' }],
+  landmarks: [
+    {
+      id: 'atomic-core',
+      name: 'Atomic Sandbox',
+      model: 'atomCore',
+      at: { x: 0, z: 0 },
+      face: { deg: 350 },
+      panel: { kind: 'project', id: 'atomic-sandbox' },
+      hint: 'Meet Atomic Sandbox',
+    },
+    {
+      id: 'atomic-matter',
+      name: 'Living Matter',
+      model: 'matterTank',
+      at: { a: 40, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'matter' },
+      hint: 'See living matter',
+    },
+    {
+      id: 'atomic-reactions',
+      name: 'Real Reactions',
+      model: 'reactionFlask',
+      at: { a: 85, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'reactions' },
+      hint: 'See real reactions',
+    },
+    {
+      id: 'atomic-heat',
+      name: 'Heat & Pressure',
+      model: 'thermoTower',
+      at: { a: 130, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'heat' },
+      hint: 'See heat and pressure',
+    },
+    {
+      id: 'atomic-circuits',
+      name: 'Working Circuits',
+      model: 'circuitBench',
+      at: { a: 175, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'circuits' },
+      hint: 'See circuits',
+    },
+    {
+      id: 'atomic-learn',
+      name: 'Lessons & Challenges',
+      model: 'trainingBoard',
+      at: { a: 255, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'learn' },
+      hint: 'See lessons and challenges',
+    },
+    {
+      id: 'atomic-community',
+      name: 'Share & Compete',
+      model: 'shareBeacon',
+      at: { a: 305, r: 11.5 },
+      panel: { kind: 'project-topic', project: 'atomic-sandbox', id: 'community' },
+      hint: 'See the community',
+    },
+    {
+      id: 'atomic-sign',
+      name: 'Atomic Sandbox Lab',
+      model: 'islandSign',
+      props: { label: 'ATOMIC SANDBOX', color: '#36E0D0', ink: palette.ink },
+      at: { a: 215, r: 14.5 },
+    },
+  ],
+  overviewPanel: { kind: 'project', id: 'atomic-sandbox' },
+  primaryLandmark: 'atomic-core',
+  projects: ['atomic-sandbox'],
+};
+
 const unity: ZoneDef = {
   id: 'unity',
   name: 'Unity Arcade',
@@ -996,6 +1083,7 @@ export const zones: readonly ZoneDef[] = [
   skillup,
   myspend,
   unity,
+  atomic,
   arena,
 ];
 
@@ -1018,6 +1106,7 @@ export const zoneLinks: readonly ZoneLink[] = [
   { a: 'skillup', b: 'horizon' },
   { a: 'horizon', b: 'unity' },
   { a: 'unity', b: 'myspend' },
+  { a: 'myspend', b: 'atomic' },
   // Optional paintball island: reachable only from Home, never on a route to portfolio content
   { a: 'home', b: 'arena' },
 ];

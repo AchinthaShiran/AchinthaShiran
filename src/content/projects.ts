@@ -383,6 +383,104 @@ export const projects: readonly Project[] = [
     featured: false,
   },
   {
+    id: 'atomic-sandbox',
+    name: 'Atomic Sandbox',
+    shortName: 'Atomic Sandbox',
+    category: 'personal',
+    organizationId: null,
+    tagline:
+      'A real-time chemistry and physics sandbox: mix elements, trigger reactions and learn real chemistry, in your browser or on your desktop.',
+    problem: null,
+    solution:
+      'A living laboratory where liquids flow, gases rise, heat spreads and reactions release real amounts of energy. ' +
+      'Materials follow reference data, reactions carry their enthalpy, and measurements use real units. ' +
+      'Experiment freely, follow guided lessons or take on scored challenges, and share what you build.',
+    capabilities: [
+      'Real-time simulation of liquids, powders, gases, solids, heat, pressure and electricity',
+      'Over a hundred materials and dozens of reactions with real energy changes and balanced equations',
+      'Heat conduction, convection, boiling, freezing and pressure-dependent boiling points',
+      'Working DC circuits with batteries, wires, bulbs, LEDs, resistors and meters',
+      '14 guided lessons in real units, a glossary and scored challenges',
+      'Community: share worlds, remix others and take the weekly challenge, scored by the server',
+      'Plays in the browser, with Windows and Android versions; more platforms are on the way',
+    ],
+    topics: [
+      {
+        id: 'matter',
+        title: 'Living Matter',
+        summary:
+          'Every cell has a material, a temperature and a pressure, and what happens next follows from those rules.',
+        points: [
+          'Liquids settle level, powders pile up and gases rise',
+          'Dense liquids sink and warm water rises',
+          'Time warp speeds the world up, from seconds to hours',
+        ],
+      },
+      {
+        id: 'reactions',
+        title: 'Real Reactions',
+        summary: 'Mix elements, acids, bases and fuels and watch what they really do.',
+        points: [
+          'Reactions release or absorb real amounts of heat',
+          'Balanced equations and conservation of mass',
+          'A journal records what you discover',
+        ],
+      },
+      {
+        id: 'heat',
+        title: 'Heat & Pressure',
+        summary: 'Heat, cool and compress the world and see how matter responds.',
+        points: [
+          'Conduction and convection spread heat',
+          'Melting, boiling and freezing take latent heat',
+          'Boiling points change with pressure',
+        ],
+      },
+      {
+        id: 'circuits',
+        title: 'Working Circuits',
+        summary: 'Place batteries, wires, bulbs, LEDs and resistors and watch current flow.',
+        points: [
+          'Protect an LED from burning out with a resistor',
+          'Meters show voltage and current',
+          'Run electrolysis to split water',
+        ],
+      },
+      {
+        id: 'learn',
+        title: 'Lessons & Challenges',
+        summary: 'Guided lessons teach real chemistry, then scored challenges test it.',
+        points: [
+          '14 lessons in real units, including titration and heat of reaction',
+          'A built-in glossary for every term',
+          'Challenges score accuracy with up to three stars',
+        ],
+      },
+      {
+        id: 'community',
+        title: 'Share & Compete',
+        summary: "Publish a world, remix someone else's and take the weekly challenge.",
+        points: [
+          'Share worlds and browse what others built',
+          'Weekly challenge results are checked by the server, not self-reported',
+          'Online features are still under development',
+        ],
+      },
+    ],
+    role: 'Creator',
+    contributions: ['Created by Achintha as a personal project, under Taprobana Studios'],
+    technologies: ['rust', 'python-fastapi', 'mongodb'],
+    media: [],
+    demoVideoUrl: null,
+    liveUrl: 'https://atomic-sandbox.taprobanastudios.workers.dev/',
+    repoUrl: null,
+    links: [
+      { label: 'Play in your browser', url: 'https://atomic-sandbox.taprobanastudios.workers.dev/play/' },
+    ],
+    exhibitModel: null,
+    featured: false,
+  },
+  {
     id: 'openai-unity',
     name: 'OpenAI-Unity',
     shortName: 'OpenAI-Unity',

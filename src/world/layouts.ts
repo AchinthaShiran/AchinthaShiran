@@ -56,6 +56,7 @@ const GATEWAY_SLOTS: readonly (readonly [number, number])[] = [
   [103, 17],
   [75, 11.5],
   [103, 11.5],
+  [89, 14.2],
 ];
 
 /**

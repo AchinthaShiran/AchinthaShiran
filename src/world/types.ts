@@ -17,6 +17,7 @@ export type ZoneId =
   | 'skillup'
   | 'myspend'
   | 'unity'
+  | 'atomic'
   // Optional paintball arena (ADR-007)
   | 'arena';
 

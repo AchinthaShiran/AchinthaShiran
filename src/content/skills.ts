@@ -47,6 +47,7 @@ export const skills: readonly Skill[] = [
   { id: 'nodejs', name: 'NodeJs', categoryId: 'backend', source: 'resume-skills' },
   { id: 'python-fastapi', name: 'Python FastAPI', categoryId: 'backend', source: 'resume-skills' },
   { id: 'python', name: 'Python', categoryId: 'backend', source: 'personal-project' },
+  { id: 'rust', name: 'Rust', categoryId: 'backend', source: 'personal-project' },
   { id: 'langchain', name: 'LangChain', categoryId: 'ai', source: 'personal-project' },
   { id: 'langgraph', name: 'LangGraph', categoryId: 'ai', source: 'personal-project' },
   { id: 'ollama', name: 'Ollama', categoryId: 'ai', source: 'personal-project' },
